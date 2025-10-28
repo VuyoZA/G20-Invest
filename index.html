@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>G20 Investment Scheme - Secure High-Yield Growth</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chart.js"></link>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+</head>
+<body>
+
+  <!-- Login/Register Modal (Hidden initially) -->
+  <div id="authModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2 id="modalTitle">Register</h2>
+      <form id="authForm">
+        <input type="text" id="username" placeholder="Username" required />
+        <input type="email" id="email" placeholder="Email" required />
+        <input type="password" id="password" placeholder="Password" required />
+        <button type="submit">Submit</button>
+      </form>
+      <p id="toggleLink">Already have an account? <a href="#" id="switchAuth">Login</a></p>
+      <p id="referralInput" style="display:none;">Referral Code (Optional): <input type="text" id="refCode" placeholder="Enter code" /></p>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">G20<span style="color:#FCD34D;">Invest</span></div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#packages">Packages</a></li>
+      <li><a href="#referrals">Referrals</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><button id="loginBtn" class="btn-secondary">Login/Register</button></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <header id="home" class="hero">
+    <div class="hero-content">
+      <h1>Grow Your Wealth with G20</h1>
+      <p>Start from R500. Earn 30% interest in just 14 days. Secure, transparent, and rewarding referrals.</p>
+      <button onclick="document.getElementById('authModal').style.display='block'" class="btn-primary">Get Started</button>
+    </div>
+  </header>
+
+  <!-- Packages -->
+  <section id="packages" class="section">
+    <div class="container">
+      <h2>Investment Packages</h2>
+      <div class="packages-grid">
+        <div class="package-card" data-tier="bronze">
+          <h3>Bronze</h3>
+          <p class="amount">R500+</p>
+          <p>30% Return in 14 Days</p>
+          <button class="btn-invest" onclick="invest('bronze')">Invest Now</button>
+        </div>
+        <div class="package-card" data-tier="silver">
+          <h3>Silver</h3>
+          <p class="amount">R1,000+</p>
+          <p>30% Return in 14 Days</p>
+          <button class="btn-invest" onclick="invest('silver')">Invest Now</button>
+        </div>
+        <div class="package-card" data-tier="gold">
+          <h3>Gold</h3>
+          <p class="amount">R5,000+</p>
+          <p>30% Return in 14 Days</p>
+          <button class="btn-invest" onclick="invest('gold')">Invest Now</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dashboard (Hidden until login) -->
+  <section id="dashboard" class="section" style="display:none;">
+    <div class="container">
+      <h2>Dashboard</h2>
+      <div class="dashboard-grid">
+        <div class="dash-card">
+          <h3>Balance: <span id="balance">R0.00</span></h3>
+          <p>Pending Deposits: <span id="pendingDeposits">0</span></p>
+          <p>Pending Incentives: <span id="pendingIncentives">R0.00</span></p>
+          <canvas id="referralChart" width="400" height="200"></canvas>
+        </div>
+        <div class="dash-card">
+          <h3>Your Referral Code: <span id="refCodeDisplay"></span></h3>
+          <p>Share: g20invest.co.za/ref/YOURCODE</p>
+          <button class="btn-withdraw" onclick="withdraw()">Withdraw (Min R1000 + Verified Cycle)</button>
+          <p id="withdrawStatus"></p>
+        </div>
+      </div>
+      <!-- Deposit Form -->
+      <form id="depositForm" class="deposit-form">
+        <h3>Deposit to: FNB Acc #123456789 | Ref: Your Username</h3>
+        <input type="number" id="depositAmount" placeholder="Amount (R)" min="500" required />
+        <button type="submit">Submit Deposit</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Referrals Info -->
+  <section id="referrals" class="section bg-light">
+    <div class="container">
+      <h2>Referral Program</h2>
+      <p>Earn 10% commission on every successful referral's investment. Auto-added to your balance after confirmation.</p>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section">
+    <div class="container">
+      <h2>Contact Us</h2>
+      <p>Email: info@g20invest.co.za | Phone: +27 10 123 4567</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>© 2025 G20 Investment Scheme. FSCA Registered. Investments involve risk.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
